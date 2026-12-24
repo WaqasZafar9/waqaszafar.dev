@@ -1,5 +1,3 @@
-"use client";
-
 import dynamic from "next/dynamic";
 import Navbar from "@/components/navbar";
 import Herosec from "@/sections/Herosec";
@@ -32,10 +30,15 @@ const Reading = dynamic(() => import("@/sections/Reading"), {
   loading: () => <SectionShimmerSkeleton />,
 });
 const Certificates = dynamic(() => import("@/sections/Certificates"), {
-  ssr: false,
   loading: () => <SectionShimmerSkeleton />,
 });
 const Education = dynamic(() => import("@/sections/education"), {
+  loading: () => <SectionShimmerSkeleton />,
+});
+const Volunteering = dynamic(() => import("@/sections/Volunteering"), {
+  loading: () => <SectionShimmerSkeleton />,
+});
+const Research = dynamic(() => import("@/sections/Research"), {
   loading: () => <SectionShimmerSkeleton />,
 });
 const Footer = dynamic(() => import("@/components/Footer"), {
@@ -75,6 +78,25 @@ export default function HomePage() {
 
       <Reveal id="skills" aria-label="Skills Section" variant="swing-right">
         <Skills />
+      </Reveal>
+
+      <Reveal aria-label="Education Section" variant="rise">
+        <Education />
+      </Reveal>
+
+      <Reveal aria-label="Volunteering Section" variant="rise">
+        <Volunteering />
+      </Reveal>
+
+      <Reveal
+        aria-label="Certificates Section"
+        variant="zoom-depth"
+      >
+        <Certificates />
+      </Reveal>
+
+      <Reveal aria-label="Contributions and Research Section" variant="rise">
+        <Research />
       </Reveal>
 
       <Reveal id="reading" aria-label="Reading Section" variant="rise">

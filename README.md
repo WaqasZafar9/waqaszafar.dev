@@ -1,18 +1,32 @@
-# React + Vite
+# waqaszafar.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Waqas Zafar, a Software Engineer building web and mobile applications.
 
-Currently, two official plugins are available:
+Live: https://waqaszafar.tech
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## React Compiler
+- Next.js 16 (App Router) and React 19
+- Tailwind CSS v4, Framer Motion, Swiper
+- Three.js / React Three Fiber for the hero visual
+- Nodemailer for the contact form (`app/api/contact`)
+- Vercel Analytics and Speed Insights
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Structure
 
-Note: This will impact Vite dev & build performances.
+- `app/` - layout, metadata, page and API routes
+- `sections/` - page sections (About, Services, Experience, Projects, Skills, ...)
+- `sections/projectsData.js` - project and case-study content
+- `components/` - shared UI, hero, motion helpers
+- `shared/contactMailer.js` - contact email sending
 
-## Expanding the ESLint configuration
+## Development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run start
+```
+
+The contact form needs these environment variables (e.g. in `.env.local`): `SMTP_USER`, `SMTP_PASS`, `CONTACT_RECEIVER_EMAIL`, and optionally `SMTP_SERVICE` (defaults to `gmail`).

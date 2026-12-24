@@ -7,7 +7,7 @@ import ShinyButton from "@/components/ShinyButton/ShinyButton";
 const portrait = "/assets/my.webp";
 
 const STATS = [
-  { icon: FaLayerGroup, value: "15+", label: "Projects Completed" },
+  { icon: FaLayerGroup, value: "25+", label: "Projects Completed" },
   { icon: FaGlobe, value: "10+", label: "Clients Globally" },
   { icon: FaBriefcase, value: "1+", label: "Years Experience" },
   { icon: FaLaptopCode, value: "10+", label: "Tech Stack" },

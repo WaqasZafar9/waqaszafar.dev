@@ -9,10 +9,10 @@
 :root {
   --card: #ffffff;
   --ring: #ea2845;
-  --input: #e5e7eb;
+  --input: #e2dfda;
   --muted: #e5e7eb;
   --accent: #ea2845;
-  --border: #e5e7eb;
+  --border: #e2dfda;
   --radius: 0.5rem;
   --chart-1: #ea2845;
   --chart-2: #111111;
@@ -26,7 +26,7 @@
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
   --font-sans: "Manrope", sans-serif;
   --secondary: #111111;
-  --background: #ffffff;
+  --background: #f6f5f3;
   --font-serif: ui-serif, Georgia, serif;
   --foreground: #111111;
   --destructive: #ea2845;
@@ -42,7 +42,7 @@
   --shadow-offset-x: 0px;
   --shadow-offset-y: 0px;
   --sidebar-primary: #ea2845;
-  --muted-foreground: #6b7280;
+  --muted-foreground: #596070;
   --accent-foreground: #ffffff;
   --popover-foreground: #111111;
   --primary-foreground: #ffffff;
@@ -535,4 +535,16 @@ button:active, a:active {
   .hero-fade {
     opacity: 1;
   }
+}
+
+
+/* Light mode: logos that ship as white artwork need to flip to stay visible */
+html:not(.dark) img[src$="/Icons/lab23.svg"],
+html:not(.dark) img[src$="/Icons/lynx-system.svg"],
+html:not(.dark) img[src$="/Icons/max-retierment.svg"] {
+  filter: invert(1);
+}
+
+html:not(.dark) img[src$="/Icons/ayra-ai.svg"] {
+  filter: brightness(0.42) saturate(1.5);
 }

@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { name: "About", id: "about" },
   { name: "Work", id: "projects" },
   { name: "Experience", id: "experience" },
-  { name: "Contact", id: "contact" },
+  { name: "Research", id: "research" },
 ];
 
 const FOCUS_RING =
@@ -182,8 +182,8 @@ function Navbar() {
         <div
           className={`mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border backdrop-blur-xl transition-all duration-300 ${
             isScrolled
-              ? "border-black/[0.12] dark:border-white/[0.12] bg-background/70 py-2 pl-4 pr-2 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.9)] sm:pl-5 sm:pr-2.5"
-              : "border-black/[0.08] dark:border-white/[0.08] bg-black/[0.03] dark:bg-white/[0.03] py-2.5 pl-4 pr-2.5 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.7)] sm:pl-6 sm:pr-3"
+              ? "border-black/[0.12] dark:border-white/[0.12] bg-background/70 py-2 pl-4 pr-2 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_40px_-12px_rgba(0,0,0,0.9)] sm:pl-5 sm:pr-2.5"
+              : "border-black/[0.08] dark:border-white/[0.08] bg-black/[0.03] dark:bg-white/[0.03] py-2.5 pl-4 pr-2.5 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_32px_-12px_rgba(0,0,0,0.7)] sm:pl-6 sm:pr-3"
           }`}
         >
           <a
@@ -264,7 +264,7 @@ function Navbar() {
         <div
           id="mobile-navigation"
           hidden={!isMobileMenuOpen}
-          className={`mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-black/[0.1] dark:border-white/[0.1] bg-background/85 p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-all duration-300 ease-out md:hidden ${
+          className={`mx-auto mt-2 max-w-5xl overflow-hidden rounded-3xl border border-black/[0.1] dark:border-white/[0.1] bg-background/85 p-2 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.95)] backdrop-blur-xl transition-all duration-300 ease-out md:hidden ${
             isMobileMenuOpen
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-2 opacity-0"

@@ -15,7 +15,34 @@ import {
   FaRegCalendarCheck,
   FaRegPaperPlane,
 } from "react-icons/fa6";
+import {
+  SiSupabase,
+  SiGooglemaps,
+  SiNextdotjs,
+  SiPhp,
+  SiSwift,
+  SiFlutter,
+  SiOpenjdk,
+  SiCisco,
+} from "react-icons/si";
+import { FaUtensils } from "react-icons/fa6";
 import PROJECTS_DATA from "./projectsData";
+
+const PROJECT_ICONS = {
+  cashthrive: { Icon: SiSupabase },
+  khoj: { Icon: SiGooglemaps },
+  "special-bbq": { Icon: FaUtensils },
+  consultax: { Icon: SiNextdotjs },
+  "supreme-water": { Icon: SiNextdotjs },
+  swaysive: { src: "/Icons/swaysive.svg" },
+  "galaxy-cricket": { Icon: SiPhp },
+  routinelive: { Icon: SiSwift },
+  weatherwise: { Icon: SiFlutter },
+  todoconnect: { Icon: SiFlutter },
+  "pettify-2": { Icon: SiFlutter },
+  "os-prototype": { Icon: SiOpenjdk },
+  "vpn-packet-tracer": { Icon: SiCisco },
+};
 
 const ITEMS_PER_PAGE = 4;
 
@@ -176,7 +203,9 @@ function CaseStudyModal({ project, allProjects = [], onNavigate, onClose }) {
               { label: "Role", value: role },
               { label: "Type", value: type },
               { label: "Stack", value: `${stackChips.length} technologies` },
-              { label: "Live", value: liveLabel, href: project.liveUrl },
+              project.liveUrl
+                ? { label: "Live", value: liveLabel, href: project.liveUrl }
+                : { label: "Source", value: "GitHub repository", href: project.githubUrl },
             ].map((m) => (
               <div key={m.label}>
                 <span className="block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
@@ -225,12 +254,21 @@ function CaseStudyModal({ project, allProjects = [], onNavigate, onClose }) {
             {/* Scrollable, full-width screenshot */}
             <div className="relative">
               <div className="max-h-[72vh] overflow-y-auto bg-black/60 [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20">
-                <img
-                  key={current.src}
-                  src={current.src}
-                  alt={current.caption || cs.title}
-                  className="block w-full h-auto object-top animate-in fade-in duration-500"
-                />
+                {current.src ? (
+                  <img
+                    key={current.src}
+                    src={current.src}
+                    alt={current.caption || cs.title}
+                    className="block w-full h-auto object-top animate-in fade-in duration-500"
+                  />
+                ) : (
+                  <ProjectPlaceholder
+                    id={project.id}
+                    title={cs.title}
+                    label={type}
+                    className="aspect-[16/9]"
+                  />
+                )}
               </div>
               {gallery.length > 1 && (
                 <>
@@ -510,7 +548,7 @@ function CaseStudyModal({ project, allProjects = [], onNavigate, onClose }) {
 
 function ComingSoonBanner() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-card/85 px-5 py-4 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] sm:px-6">
+    <div className="relative overflow-hidden rounded-2xl border border-black/10 dark:border-white/10 bg-card/85 px-5 py-4 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.12)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.5)] sm:px-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-primary/20 blur-[60px]"
@@ -557,6 +595,31 @@ function ProjectCardSkeleton() {
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function ProjectPlaceholder({ id, title, label, className = "aspect-[16/11]" }) {
+  const { Icon, src } = PROJECT_ICONS[id] || {};
+  return (
+    <div
+      className={`${className} relative flex flex-col items-center justify-center gap-3 overflow-hidden bg-gradient-to-br from-primary/20 via-card to-primary/5 dark:to-black/40 p-6 text-center`}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl"
+      />
+      {src ? (
+        <img src={src} alt="" className="relative h-16 w-16 object-contain" />
+      ) : Icon ? (
+        <Icon className="relative h-16 w-16 text-primary" aria-hidden="true" />
+      ) : null}
+      <span className="relative font-mono text-[0.65rem] uppercase tracking-[0.3em] text-primary">
+        {label}
+      </span>
+      <span className="relative text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+        {title}
+      </span>
     </div>
   );
 }
@@ -614,10 +677,14 @@ function ScrollingScreenshot({ src, alt }) {
 
 function ProjectCard({ project, onOpenCaseStudy }) {
   return (
-    <article className="group relative rounded-3xl border border-black/10 dark:border-white/10 bg-card/95 p-5 sm:p-6 lg:p-8 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:border-black/25 hover:dark:border-white/25 hover:shadow-[0_25px_65px_color-mix(in_srgb,var(--color-primary)_15%,transparent)]">
+    <article className="group relative rounded-3xl border border-black/10 dark:border-white/10 bg-card/95 p-5 sm:p-6 lg:p-8 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:border-black/25 hover:dark:border-white/25 hover:shadow-[0_25px_65px_color-mix(in_srgb,var(--color-primary)_15%,transparent)]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         <div className="lg:col-span-6 relative overflow-hidden rounded-2xl border border-black/15 dark:border-white/15 bg-black/40 shadow-2xl group-hover:border-black/30 group-hover:dark:border-white/30 transition-all duration-500">
-          <ScrollingScreenshot src={project.image} alt={project.title} />
+          {project.image ? (
+            <ScrollingScreenshot src={project.image} alt={project.title} />
+          ) : (
+            <ProjectPlaceholder id={project.id} title={project.title} label={project.category} />
+          )}
         </div>
 
         <div className="lg:col-span-6 flex flex-col justify-between h-full">
@@ -652,14 +719,15 @@ function ProjectCard({ project, onOpenCaseStudy }) {
               className="btn-sheen group/btn inline-flex items-center justify-center gap-2 rounded-2xl border border-black/20 dark:border-white/20 bg-black/[0.06] dark:bg-white/[0.06] px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide text-foreground backdrop-blur-md shadow-lg transition-all duration-300 hover:bg-black/[0.12] hover:dark:bg-white/[0.12] hover:border-black/50 hover:dark:border-white/50 hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95 cursor-pointer"
             >
               <span className="relative z-[1]">View case study</span>
-              <span className="relative z-[1] inline-block text-xs transition-transform duration-300 ease-out group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1">
-                ↗
-              </span>
+              <FaArrowUpRightFromSquare
+                aria-hidden="true"
+                className="relative z-[1] text-[0.7rem] transition-transform duration-300 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              />
             </button>
 
-            {project.liveUrl && project.liveUrl !== "#" && (
+            {(project.liveUrl || project.githubUrl) && project.liveUrl !== "#" && (
               <a
-                href={project.liveUrl}
+                href={project.liveUrl || project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-sheen group/btn inline-flex items-center justify-center gap-2 rounded-2xl border border-primary/40 bg-primary/10 px-5 py-2.5 text-xs sm:text-sm font-medium tracking-wide text-primary backdrop-blur-md shadow-lg transition-all duration-300 hover:bg-primary/25 hover:border-primary/70 hover:text-foreground hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-primary)_35%,transparent)] hover:-translate-y-0.5 hover:scale-[1.03] active:scale-95"
@@ -667,6 +735,10 @@ function ProjectCard({ project, onOpenCaseStudy }) {
                 <span className="relative z-[1] inline-block transition-transform duration-300 ease-out group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5">
                   {project.liveButtonText}
                 </span>
+                <FaArrowUpRightFromSquare
+                  aria-hidden="true"
+                  className="relative z-[1] text-[0.7rem] transition-transform duration-300 ease-out group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                />
               </a>
             )}
           </div>
@@ -918,7 +990,10 @@ function Projects() {
                 disabled={currentPage === 1}
                 className="rounded-xl border border-black/15 dark:border-white/15 bg-black/[0.05] dark:bg-white/[0.05] px-4 py-2 text-xs font-semibold text-foreground transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed hover:not-disabled:bg-black/10 hover:not-disabled:dark:bg-white/10 hover:not-disabled:border-black/30 hover:not-disabled:dark:border-white/30 cursor-pointer active:scale-95"
               >
-                ← Previous
+                <span className="inline-flex items-center gap-2">
+                  <FaArrowLeft aria-hidden="true" className="text-[0.7rem]" />
+                  Previous
+                </span>
               </button>
 
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
@@ -940,7 +1015,10 @@ function Projects() {
                 disabled={currentPage === totalPages}
                 className="rounded-xl border border-black/15 dark:border-white/15 bg-black/[0.05] dark:bg-white/[0.05] px-4 py-2 text-xs font-semibold text-foreground transition-all duration-300 disabled:opacity-30 disabled:cursor-not-allowed hover:not-disabled:bg-black/10 hover:not-disabled:dark:bg-white/10 hover:not-disabled:border-black/30 hover:not-disabled:dark:border-white/30 cursor-pointer active:scale-95"
               >
-                Next →
+                <span className="inline-flex items-center gap-2">
+                  Next
+                  <FaArrowRight aria-hidden="true" className="text-[0.7rem]" />
+                </span>
               </button>
             </div>
           </div>
