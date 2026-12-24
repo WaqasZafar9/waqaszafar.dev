@@ -47,6 +47,8 @@ function Footer() {
     const contactSection = document.querySelector('#contact')
     if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' })
+    } else {
+      window.location.href = '/contact'
     }
   }
 
@@ -149,6 +151,15 @@ function Footer() {
           </div>
         </div>
       </div>
+
+      <nav aria-label="Site pages" className="container mx-auto max-w-4xl px-4 sm:px-6 mt-8">
+        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-muted-foreground">
+          <li><a href="/projects" className="hover:text-primary transition-colors">Projects</a></li>
+          <li><a href="/research" className="hover:text-primary transition-colors">Research</a></li>
+          <li><a href="/reading" className="hover:text-primary transition-colors">Reading</a></li>
+          <li><a href="/contact" className="hover:text-primary transition-colors">Contact</a></li>
+        </ul>
+      </nav>
 
       <div className="bg-background pt-6 pb-6 mt-6 border-t border-black/5 dark:border-white/5">
         <div className="container mx-auto max-w-4xl px-4 sm:px-6">

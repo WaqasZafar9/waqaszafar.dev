@@ -3,6 +3,7 @@ import Navbar from "@/components/navbar";
 import Herosec from "@/sections/Herosec";
 import BrandMarquee from "@/components/BrandMarquee/BrandMarquee";
 import Reveal from "@/components/Motion/Reveal";
+import Faq from "@/components/Faq";
 import SectionShimmerSkeleton from "@/components/SectionShimmerSkeleton";
 
 const Aboutme = dynamic(() => import("@/sections/Aboutme"), {
@@ -98,6 +99,8 @@ export default function HomePage() {
       <Reveal aria-label="Contributions and Research Section" variant="rise">
         <Research />
       </Reveal>
+
+      <Faq />
 
       <Reveal id="reading" aria-label="Reading Section" variant="rise">
         <Reading />
