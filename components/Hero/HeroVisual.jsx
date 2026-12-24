@@ -219,7 +219,7 @@ function HeroVisual() {
               : "pointer-events-none translate-y-1 opacity-0 scale-95"
           }`}
         >
-          <div className="relative rounded-2xl bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold leading-snug text-[#0a0b12] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6)]">
+          <div className="relative rounded-2xl bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold leading-snug text-[#0a0b12] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6)]">
             {showBubble ? GHOST_LINES[line] : ""}
             <span className="absolute -bottom-1.5 left-4 h-3 w-3 rotate-45 rounded-[2px] bg-white" />
           </div>

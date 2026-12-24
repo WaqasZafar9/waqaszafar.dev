@@ -5,25 +5,24 @@ import { HiOutlineMoon, HiOutlineSun } from "react-icons/hi2";
 
 const STORAGE_KEY = "theme";
 
-function getInitialTheme() {
-  if (typeof document === "undefined") return "dark";
-  return document.documentElement.classList.contains("dark") ? "dark" : "light";
-}
-
 function ThemeToggle() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  // Server and first client render both assume "dark"; the real theme is read
+  // from the <html> class (set by the inline script in layout) after mount.
+  const [theme, setTheme] = useState("dark");
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      return;
-    }
-  }, [theme]);
+    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+  }, []);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // storage unavailable; the theme still applies for this visit
+    }
   };
 
   const isDark = theme === "dark";

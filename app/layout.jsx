@@ -1,16 +1,17 @@
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import ThemeToggle from "@/components/ThemeToggle";
+import { SITE_URL } from "@/shared/site";
 import "./globals.css";
 
 export const metadata = {
-  metadataBase: new URL("https://waqaszafar.tech"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Waqas Zafar - Software Developer Portfolio",
+    default: "Waqas Zafar - Software Engineer Portfolio",
     template: "%s | Waqas Zafar",
   },
   description:
-    "Explore the portfolio of Waqas Zafar, a skilled Software Developer specializing in modern web and mobile applications. Expert in React, Next.js, Node.js, JavaScript, AI Automation, and responsive design. View my projects, experience, and skills.",
+    "Explore the portfolio of Waqas Zafar, a skilled Software Engineer specializing in modern web and mobile applications. Expert in React, Next.js, Node.js, JavaScript, AI Automation, and responsive design. View my projects, experience, and skills.",
   keywords: [
     "Waqas Zafar Portfolio",
     "Software Developer",
@@ -34,17 +35,22 @@ export const metadata = {
   ],
   authors: [{ name: "Waqas Zafar" }],
   robots: { index: true, follow: true },
+  // Google Search Console "HTML tag" verification: set
+  // NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the token Google gives you.
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
   alternates: {
-    canonical: "https://waqaszafar.tech/",
+    canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://waqaszafar.tech/",
+    url: "/",
     siteName: "Waqas Zafar Portfolio",
-    title: "Waqas Zafar - Software Developer | Web & Mobile App Development",
+    title: "Waqas Zafar - Software Engineer | Web & Mobile App Development",
     description:
-      "Explore the portfolio of Waqas Zafar, a Software Developer creating modern, responsive web and mobile applications. Specializing in React, Next.js, AI Automation, and other modern technologies.",
+      "Explore the portfolio of Waqas Zafar, a Software Engineer creating modern, responsive web and mobile applications. Specializing in React, Next.js, AI Automation, and other modern technologies.",
     images: [
       {
         url: "/og-image.png",
@@ -55,9 +61,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     creator: "@waqaszafar",
-    title: "Waqas Zafar - Software Developer | Web & Mobile App Development",
+    title: "Waqas Zafar - Software Engineer | Web & Mobile App Development",
     description:
-      "Explore the portfolio of Waqas Zafar, a Software Developer creating modern, responsive web and mobile applications. Specializing in React, Next.js, AI Automation, and other modern technologies.",
+      "Explore the portfolio of Waqas Zafar, a Software Engineer creating modern, responsive web and mobile applications. Specializing in React, Next.js, AI Automation, and other modern technologies.",
     images: [
       {
         url: "/og-image.png",
@@ -112,7 +118,7 @@ export default function RootLayout({ children }) {
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Waqas Zafar",
-              url: "https://waqaszafar.tech",
+              url: SITE_URL,
               jobTitle: "Software Engineer",
               description:
                 "Software Engineer specializing in web and mobile applications",
@@ -130,10 +136,8 @@ export default function RootLayout({ children }) {
                 "JavaScript",
                 "Frontend Development",
                 "Backend Development",
-                "Editing",
-                "Content Creation",
-                "Videography",
-                "Photography",
+                "AI Automation",
+                "Mobile App Development",
               ],
             }),
           }}

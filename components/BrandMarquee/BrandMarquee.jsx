@@ -15,7 +15,7 @@ const BrandLogoItem = ({ brand }) => {
           loading="lazy"
         />
       ) : (
-        <span className="text-sm md:text-base font-semibold tracking-[0.2em] text-white/80 uppercase group-hover/item:text-white transition-colors">
+        <span className="text-sm md:text-base font-semibold tracking-[0.2em] text-foreground/70 uppercase group-hover/item:text-foreground transition-colors">
           {brand.name}
         </span>
       )}

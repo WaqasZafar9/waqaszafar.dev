@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FaDownload } from "react-icons/fa";
+import { SiPython } from "react-icons/si";
 import ShinyButton from "@/components/ShinyButton/ShinyButton";
 
 const resume = "/assets/Resume.pdf";
@@ -21,29 +22,30 @@ const EXPERIENCE_DATA = [
     id: "exp-1",
     company: "Lab 23 Technology",
     logoSrc: "/Icons/lab23.svg",
-    logoText: "L23",
-    title: "Software Engineer",
+    
+    title: "Associate Software Engineer",
     period: "Oct 2025 - Present",
     type: "Full-Time",
     status: "PRESENT",
     highlights: [
-      "Developing and maintaining responsive web applications using React.js and Next.js.",
-      "Collaborating with cross-functional teams to deliver high-quality features on schedule.",
-      "Optimizing reusable component architecture for enhanced performance and maintainability.",
+      "Own web and mobile features end to end across several concurrent client products: React.js, Next.js (App Router), Node.js/Express REST APIs and React Native.",
+      "Integrate third-party services and headless CMSs (Strapi, Webflow CMS), and implement authentication, authorization and role-based access control.",
+      "Handle technical SEO: structured data, sitemaps, redirects, Search Console and audits, including a redirect and sitemap clean-up for a client site.",
+      "Use AI-assisted workflows for debugging and code review, take part in Git-based code reviews, and provide production support.",
     ],
-    stack: ["React.js", "Next.js", "JavaScript", "REST APIs"],
+    stack: ["React.js", "Next.js", "Node.js", "React Native", "Strapi", "Supabase", "Technical SEO"],
   },
   {
     id: "exp-2",
     company: "Lab 23 Technology",
     logoSrc: "/Icons/lab23.svg",
-    logoText: "L23",
+    
     title: "Frontend Engineer - Intern",
     period: "Jul 2025 - Oct 2025",
     type: "Internship",
     highlights: [
-      "Improved UI experience and performance across multiple core frontend modules.",
-      "Integrated REST APIs and optimized React components by reducing unnecessary re-renders.",
+      "Built React and Tailwind interfaces from Figma designs into pixel-accurate, responsive layouts.",
+      "Integrated REST APIs with Axios/Fetch and reduced unnecessary re-renders with memoisation and Context.",
     ],
     stack: ["React.js", "JavaScript", "Tailwind CSS", "REST APIs"],
   },
@@ -51,8 +53,8 @@ const EXPERIENCE_DATA = [
     id: "exp-3",
     company: "Social Swirl",
     logoSrc: "/Icons/social-swirl-logo.png",
-    logoText: "SS",
-    title: "App Developer - Intern",
+    
+    title: "Flutter App Developer - Intern",
     period: "Aug 2024 - Oct 2024",
     type: "Internship",
     highlights: [
@@ -61,21 +63,31 @@ const EXPERIENCE_DATA = [
     ],
     stack: ["Flutter", "Dart", "Firebase", "APIs"],
   },
+  {
+    id: "exp-4",
+    company: "Digicon Valley",
+    logoIcon: SiPython,
+    title: "Internship Trainee",
+    period: "Apr 2024",
+    type: "Internship",
+    highlights: ["Completed a Python bootcamp and hands-on training as an internship trainee."],
+    stack: ["Python"],
+  },
 ];
 
 const EDUCATION_DATA = [
   {
     institution: "Riphah International University",
     degree: "BS Computer Science",
-    period: "2021 - 2025",
+    period: "Oct 2021 - Jul 2025",
     field: "Computer Science",
     status: "Completed",
   },
   {
     institution: "Punjab Group of Colleges",
-    degree: "Intermediate (ICS)",
+    degree: "FSc Pre-Engineering",
     period: "2019 - 2021",
-    field: "Computer Science",
+    field: "Pre-Engineering",
     status: "Completed",
   },
 ];
@@ -332,9 +344,9 @@ function Experience() {
                   }}
                 >
                   <article
-                    className={`group relative rounded-2xl border transition-all duration-500 bg-card/95 backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] ${
+                    className={`group relative rounded-2xl border transition-all duration-500 bg-card/95 backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.8)] ${
                       isActive
-                        ? "border-black/25 dark:border-white/25 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_color-mix(in_srgb,var(--color-primary)_15%,transparent)] scale-[1.01]"
+                        ? "border-black/25 dark:border-white/25 shadow-[0_25px_60px_rgba(0,0,0,0.12),0_0_35px_color-mix(in_srgb,var(--color-primary)_15%,transparent)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_color-mix(in_srgb,var(--color-primary)_15%,transparent)] scale-[1.01]"
                         : "border-black/10 dark:border-white/10 opacity-90 hover:border-black/20 hover:dark:border-white/20"
                     }`}
                   >
@@ -343,6 +355,8 @@ function Experience() {
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-black/15 dark:border-white/15 bg-black/[0.06] dark:bg-white/[0.06] p-2.5 shadow-inner">
                           {item.logoSrc ? (
                             <img src={item.logoSrc} alt={`${item.company} logo`} className="h-full w-full object-contain" />
+                          ) : item.logoIcon ? (
+                            <item.logoIcon aria-label={`${item.company} logo`} className="h-full w-full text-primary" />
                           ) : (
                             <span className="text-sm font-bold text-foreground">{item.logoText}</span>
                           )}

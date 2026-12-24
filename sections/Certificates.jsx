@@ -3,7 +3,19 @@
 import { useRef, useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
-import { FaExternalLinkAlt, FaAward, FaCertificate } from "react-icons/fa";
+import { FaExternalLinkAlt, FaAward, FaCertificate, FaAws, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { SiCoursera, SiGoogle, SiCisco, SiPython } from "react-icons/si";
+
+function issuerIcon(issuer) {
+  const i = issuer.toLowerCase();
+  if (i.includes("amazon")) return { Icon: FaAws };
+  if (i.includes("social swirl")) return { src: "/Icons/social-swirl-logo.png" };
+  if (i.includes("coursera")) return { Icon: SiCoursera };
+  if (i.includes("google")) return { Icon: SiGoogle };
+  if (i.includes("cisco")) return { Icon: SiCisco };
+  if (i.includes("digicon")) return { Icon: SiPython };
+  return { Icon: FaCertificate };
+}
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -11,6 +23,7 @@ import "swiper/css/pagination";
 const Certificates = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
+  const swiperRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -73,7 +86,7 @@ const Certificates = () => {
       title: "Java Fundamentals",
       issuer: "Coursera",
       date: "2023",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
     {
       id: 6,
@@ -108,7 +121,7 @@ const Certificates = () => {
       title: "Python 7 days BootCamp",
       issuer: "Digicon Valley",
       date: "2024",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
     {
       id: 11,
@@ -122,42 +135,56 @@ const Certificates = () => {
       title: "Developing a Google SRE Culture",
       issuer: "Google",
       date: "2024",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
     {
       id: 13,
       title: "Networking Essentials",
       issuer: "Cisco / Cisco Networking Academy",
       date: "2024",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
     {
       id: 14,
       title: "NDG Linux Essentials",
       issuer: "Cisco / Cisco Networking Academy",
       date: "2024",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
     {
       id: 15,
       title: "Connect and Protect: Networks and Network Security",
       issuer: "Google",
       date: "2024",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
     {
       id: 16,
       title: "Cyber Threat Management",
       issuer: "Cisco",
       date: "2025",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
+    },
+    {
+      id: 18,
+      title: "Foundations of User Experience (UX) Design",
+      issuer: "Google",
+      date: "",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
+    },
+    {
+      id: 19,
+      title: "Google Soft Skills Program",
+      issuer: "Google",
+      date: "",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
     {
       id: 17,
       title: "Introduction to Cybersecurity",
       issuer: "Cisco",
       date: "2025",
-      link: "#",
+      link: "https://www.linkedin.com/in/m-waqas-zafar/details/certifications/",
     },
   ];
 
@@ -190,7 +217,24 @@ const Certificates = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
             Professional <span className="text-transparent bg-clip-text bg-linear-to-r from-foreground to-primary">Certificates</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">Swipe to see more</p>
+          <div className="mt-2 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => swiperRef.current?.slidePrev()}
+              aria-label="Previous certificates"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-card text-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 dark:border-white/15"
+            >
+              <FaChevronLeft className="text-xs" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => swiperRef.current?.slideNext()}
+              aria-label="Next certificates"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-card text-foreground transition-all duration-300 hover:border-primary/50 hover:text-primary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 dark:border-white/15"
+            >
+              <FaChevronRight className="text-xs" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div
@@ -199,6 +243,7 @@ const Certificates = () => {
           }`}
         >
           <Swiper
+            onSwiper={(sw) => (swiperRef.current = sw)}
             modules={[Pagination, Autoplay]}
             spaceBetween={24}
             slidesPerView={1}
@@ -231,13 +276,22 @@ const Certificates = () => {
                    <div className="absolute inset-0 bg-linear-to-b from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
 
                   <div className="relative h-40 shrink-0 overflow-hidden">
-                    <img
-                      src={`https://placehold.co/600x400/2F3436/34A85A?text=${encodeURIComponent(
-                        cert.title
-                      )}`}
-                      alt={cert.title}
-                      className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                    />
+                    {(() => {
+                      const { Icon, src } = issuerIcon(cert.issuer);
+                      return (
+                        <div
+                          role="img"
+                          aria-label={cert.title}
+                          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/20 via-card to-primary/5 dark:to-black/30 transition-transform duration-500 group-hover:scale-105"
+                        >
+                          {src ? (
+                            <img src={src} alt="" className="h-20 w-20 object-contain" />
+                          ) : (
+                            <Icon className="h-20 w-20 text-primary" />
+                          )}
+                        </div>
+                      );
+                    })()}
                     <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
                       <a
                         href={cert.link}
@@ -256,7 +310,7 @@ const Certificates = () => {
                         {cert.issuer}
                       </span>
                       <span className="text-muted-foreground text-[10px] flex items-center gap-1">
-                        <FaCertificate className="text-muted-foreground" /> {cert.date}
+                        {cert.date && (<><FaCertificate className="text-muted-foreground" /> {cert.date}</>)}
                       </span>
                     </div>
                     <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-2 min-h-[3.5rem] group-hover:text-primary transition-colors">
