@@ -2,6 +2,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SITE_URL } from "@/shared/site";
+import JsonLd from "@/components/seo/JsonLd";
+import { PERSON_SCHEMA, WEBSITE_ID, PERSON_ID } from "@/shared/siteData";
 import "./globals.css";
 
 export const metadata = {
@@ -60,7 +62,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@waqaszafar",
+    creator: "@m_waqaszafar",
     title: "Waqas Zafar - Software Engineer | Web & Mobile App Development",
     description:
       "Explore the portfolio of Waqas Zafar, a Software Engineer creating modern, responsive web and mobile applications. Specializing in React, Next.js, AI Automation, and other modern technologies.",
@@ -111,35 +113,29 @@ export default function RootLayout({ children }) {
         <ThemeToggle />
         <SpeedInsights />
         <Analytics />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Waqas Zafar",
-              url: SITE_URL,
-              jobTitle: "Software Engineer",
-              description:
-                "Software Engineer specializing in web and mobile applications",
-              sameAs: [
-                "https://github.com/WaqasZafar9",
-                "https://www.linkedin.com/in/m-waqas-zafar",
-                "https://twitter.com/waqaszafar",
-              ],
-              knowsAbout: [
-                "Software Development",
-                "Web Development",
-                "Mobile Development",
-                "React",
-                "Node.js",
-                "JavaScript",
-                "Frontend Development",
-                "Backend Development",
-                "AI Automation",
-                "Mobile App Development",
-              ],
-            }),
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              PERSON_SCHEMA,
+              {
+                "@type": "WebSite",
+                "@id": WEBSITE_ID,
+                url: SITE_URL,
+                name: "Waqas Zafar Portfolio",
+                inLanguage: "en",
+                publisher: { "@id": PERSON_ID },
+              },
+              {
+                "@type": "ProfilePage",
+                "@id": `${SITE_URL}/#profile`,
+                url: SITE_URL,
+                name: "Waqas Zafar - Software Engineer Portfolio",
+                isPartOf: { "@id": WEBSITE_ID },
+                about: { "@id": PERSON_ID },
+                mainEntity: { "@id": PERSON_ID },
+              },
+            ],
           }}
         />
       </body>
